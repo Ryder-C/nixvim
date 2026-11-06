@@ -4,7 +4,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  # Lockfile-only PRs come from update.yml, which validates them itself.
   pull_request:
+    paths-ignore: [flake.lock]
 
 jobs:
   check-flake:
